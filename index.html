@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Couple+ — Chaque relation mérite un peu plus</title>
+<meta name="description" content="Couple+ : des expériences pensées pour créer des moments, des conversations et de la complicité. Paiement sécurisé, livraison immédiate.">
+<meta name="theme-color" content="#E1364E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E1364E'%3E%3Cpath d='M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z'/%3E%3C/svg%3E">
+
+<!-- =====================================================================
+     PARTAGE SOCIAL (Open Graph) — ce qui s'affiche quand le lien est
+     collé dans WhatsApp, TikTok bio, Instagram, etc.
+     [À REMPLACER] og:image par une vraie image carrée (1200x630 conseillé)
+     hébergée quelque part (ex: dans le même dossier que ce fichier une
+     fois en ligne, ou sur un service d'images gratuit).
+     ===================================================================== -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Couple+ — Chaque relation mérite un peu plus">
+<meta property="og:description" content="Des expériences pensées pour créer des moments, des conversations et de la complicité. Paiement sécurisé, livraison immédiate.">
+<meta property="og:image" content="https://REMPLACER-PAR-VOTRE-DOMAINE/apercu-couple-plus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- =====================================================================
+     TRACKING — Google Analytics 4 (100% gratuit).
+     [À CONFIGURER] Créez un compte sur analytics.google.com, récupérez
+     votre ID de mesure (format "G-XXXXXXXXXX") et remplacez-le ci-dessous
+     aux DEUX endroits marqués. Tant que ce n'est pas fait, le site
+     fonctionne normalement mais aucune donnée n'est envoyée nulle part.
+     ===================================================================== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-REMPLACER-PAR-VOTRE-ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-REMPLACER-PAR-VOTRE-ID'); // [À CONFIGURER] même ID qu'au-dessus
+</script>
+
+<style>
+/* =====================================================================
+   0. TOKENS — système d'espacement (échelle 8px), rayons, couleurs
+   ===================================================================== */
+:root{
+  --ink:#111113; --ink-soft:#6E6E76; --ink-faint:#A3A1A8;
+  --white:#FFFFFF; --off:#FAFAFA;
+  --blush:#FDF1F3; --blush-2:#FCE1E7;
+  --red:#E1364E; --red-dark:#C22540; --red-soft:#F4A6B4;
+  --line:#EDEDEF;
+
+  /* dégradés chaleureux très discrets — le blanc reste dominant partout */
+  --warm-wash:linear-gradient(180deg, #FFFFFF 0%, #FEF7F8 55%, #FDF1F3 100%);
+  --warm-radial:radial-gradient(120% 100% at 50% 0%, #FDF1F3 0%, rgba(253,241,243,0) 60%);
+  --glow-shadow:0 20px 40px -18px rgba(226,54,84,.22);
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --r-sm:12px; --r-md:20px; --r-lg:28px; --r-full:999px;
+
+  --font:'Inter',sans-serif; --font-display:'Fraunces',serif;
+  --shadow-sm:0 2px 10px -4px rgba(17,17,19,.08);
+  --shadow-md:0 16px 32px -16px rgba(17,17,19,.18);
+  --shadow-lg:0 30px 60px -20px rgba(17,17,19,.28);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--white); color:var(--ink); font-family:var(--font);
+  line-height:1.6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  font-size:16px;
+}
+h1,h2,h3{font-family:var(--font-display); color:var(--ink); margin:0; letter-spacing:-.01em; font-weight:600;}
+p{margin:0;}
+a{color:inherit;} img{max-width:100%; display:block;} button{font-family:var(--font); cursor:pointer;}
+.wrap{max-width:1120px; margin:0 auto; padding:0 var(--s5);}
+:focus-visible{outline:2px solid var(--red); outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+svg{display:block;}
+
+.eyebrow{font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--red);}
+
+/* reveal au scroll — fondu + très léger scale, plus vivant qu'un simple slide */
+.reveal{opacity:0; transform:translateY(20px) scale(.985); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal.show{opacity:1; transform:none;}
+
+/* ---------- cœurs flottants, très discrets, jamais gênants ---------- */
+.hearts-field{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;}
+.floating-heart{position:absolute; bottom:-5%; opacity:0; color:var(--red); animation:heartRise linear infinite;}
+.floating-heart svg{width:100%; height:100%; display:block;}
+@keyframes heartRise{
+  0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+  10%{ opacity:.6; }
+  90%{ opacity:.42; }
+  100%{ transform:translateY(-115vh) translateX(var(--drift,20px)) rotate(8deg); opacity:0; }
+}
+
+/* petit séparateur en cœur entre certaines sections */
+.divider{display:flex; align-items:center; justify-content:center; gap:14px; padding:0 var(--s5) var(--s2);}
+.divider::before,.divider::after{content:""; height:1px; width:64px; background:linear-gradient(90deg, transparent, var(--line), transparent);}
+.divider .icn-heart{color:var(--red-soft); width:14px; height:14px; flex-shrink:0;}
+
+/* micro-animation des icônes au survol */
+.why-item .icn, .coll-card .icn{transition:transform .3s var(--ease), background .3s var(--ease);}
+.why-item:hover .icn, .coll-card:hover .icn{transform:scale(1.12) rotate(-6deg); background:var(--blush-2);}
+
+/* léger flottement pour certains éléments (identité "vivante") */
+@keyframes floatSlow{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+.float{animation:floatSlow 6s ease-in-out infinite;}
+
+/* boutons */
+.btn{border:none; border-radius:var(--r-full); font-weight:700; cursor:pointer; font-family:var(--font);
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
+  transition:transform .16s var(--ease), background .16s var(--ease), box-shadow .16s var(--ease);}
+.btn:active{transform:scale(.96);}
+.btn-black{background:var(--red); color:#fff; padding:14px 26px; font-size:.92rem;}
+.btn-black:hover{background:var(--red-dark); box-shadow:var(--glow-shadow); transform:translateY(-2px);}
+.btn-ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line); padding:13px 24px; font-size:.9rem;}
+.btn-ghost:hover{border-color:var(--ink); transform:translateY(-2px); box-shadow:var(--shadow-sm);}
+.btn-sm{padding:9px 16px; font-size:.8rem;}
+.btn svg{width:15px; height:15px;}
+
+/* =====================================================================
+   1. BARRE D'ANNONCE + HEADER
+   ===================================================================== */
+.announce{
+  background:linear-gradient(90deg, var(--ink), #26141c, var(--ink));
+  color:#F6E9EC; font-size:.76rem; font-weight:600; text-align:center;
+  padding:9px var(--s4); display:flex; align-items:center; justify-content:center; gap:6px; letter-spacing:.01em;
+}
+.announce .icn-heart-sm{width:13px; height:13px; color:var(--red-soft); flex-shrink:0; display:inline-flex;}
+.announce .icn-heart-sm svg{width:100%; height:100%;}
+
+header{
+  position:sticky; top:0; z-index:50; background:transparent; border-bottom:1px solid transparent;
+  transition:background .35s var(--ease), border-color .35s var(--ease), backdrop-filter .35s var(--ease), box-shadow .35s var(--ease);
+}
+header.scrolled{
+  background:rgba(255,255,255,.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line); box-shadow:0 1px 0 rgba(17,17,19,.02);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; padding:16px var(--s5); max-width:1120px; margin:0 auto;}
+.logo{font-family:var(--font-display); font-weight:600; font-size:1.2rem; display:flex; align-items:center; gap:7px;}
+.logo-heart{width:17px; height:17px; color:var(--red); flex-shrink:0;}
+.nav-links{display:none; gap:28px; list-style:none; margin:0; padding:0;}
+.nav-links button{background:none; border:none; font-size:.9rem; color:var(--ink-soft); font-weight:500; transition:color .16s var(--ease);}
+.nav-links button:hover{color:var(--ink);}
+@media (min-width:820px){.nav-links{display:flex;}}
+
+/* =====================================================================
+   2. HERO — mobile first
+   ===================================================================== */
+.hero{padding:var(--s6) var(--s5) var(--s7); text-align:center; position:relative; overflow:hidden;}
+.hero-glow{position:absolute; top:-160px; left:50%; transform:translateX(-50%); width:520px; height:520px; border-radius:50%;
+  background:radial-gradient(circle, var(--blush) 0%, rgba(253,241,243,0) 72%); z-index:0; pointer-events:none;}
+.hero-inner{position:relative; z-index:1; max-width:640px; margin:0 auto;}
+.hero h1{font-size:clamp(1.9rem,7vw,3.2rem); line-height:1.14; margin:var(--s4) 0 var(--s4);}
+.hero p.sub{color:var(--ink-soft); font-size:1.02rem; margin:0 0 var(--s5); max-width:460px; margin-left:auto; margin-right:auto;}
+.hero-tags{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:var(--s6);}
+.hero-tags span{font-size:.76rem; font-weight:600; color:var(--red-dark); background:var(--blush); border-radius:var(--r-full); padding:6px 14px;}
+.hero-ctas{display:flex; flex-direction:column; gap:var(--s3); margin-bottom:var(--s6);}
+.hero-ctas .btn{width:100%;}
+@media (min-width:560px){.hero-ctas{flex-direction:row; justify-content:center;} .hero-ctas .btn{width:auto;}}
+.trust-row{display:flex; gap:var(--s5); justify-content:center; flex-wrap:wrap; font-size:.82rem; color:var(--ink-soft);}
+.trust-row span{display:flex; align-items:center; gap:6px;}
+.trust-row svg{width:15px; height:15px; color:var(--red); flex-shrink:0;}
+
+.hero-visual{margin:var(--s7) auto 0; max-width:520px; height:130px; position:relative;}
+@media (min-width:640px){.hero-visual{height:170px;}}
+.circle{position:absolute; border-radius:50%; top:50%; margin-top:-65px; animation:floatSlow 7s ease-in-out infinite;}
+.circle-a{width:130px; height:130px; left:calc(50% - 92px); background:linear-gradient(135deg, var(--blush-2), var(--blush));}
+.circle-b{width:130px; height:130px; left:calc(50% - 34px); background:linear-gradient(135deg, var(--red), #F27D8F); opacity:.9; mix-blend-mode:multiply; animation-delay:-3.2s;}
+@media (min-width:640px){
+  .circle-a{width:170px; height:170px; left:calc(50% - 120px); margin-top:-85px;}
+  .circle-b{width:170px; height:170px; left:calc(50% - 40px); margin-top:-85px;}
+}
+.plus-deco{position:absolute; font-family:var(--font); font-weight:300; color:var(--red-soft); opacity:.55; animation:floatSlow 8s ease-in-out infinite;}
+.plus-1{top:6%; left:14%; font-size:1.4rem; animation-delay:-1.5s;}
+.plus-2{bottom:10%; right:16%; font-size:1.1rem; animation-delay:-4.5s;}
+@media (max-width:640px){.plus-deco{display:none;}}
+
+/* ---------- capture WhatsApp — juste après le Hero, gratuite ---------- */
+.wa-capture{padding:0 var(--s5) var(--s8);}
+.wa-capture-inner{
+  background:linear-gradient(135deg, var(--blush) 0%, #fff 60%);
+  border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--s6) var(--s5);
+  display:flex; flex-direction:column; align-items:center; text-align:center; gap:var(--s4);
+  box-shadow:var(--shadow-sm); max-width:640px; margin:0 auto;
+}
+@media (min-width:760px){
+  .wa-capture-inner{flex-direction:row; text-align:left; padding:var(--s6) var(--s7); max-width:840px;}
+}
+.wa-icon{width:52px; height:52px; border-radius:50%; background:#fff; box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; color:var(--red); flex-shrink:0;}
+.wa-icon svg{width:24px; height:24px;}
+.wa-text{flex:1;}
+.wa-text h3{font-size:1.08rem; margin-bottom:4px;}
+.wa-text p{color:var(--ink-soft); font-size:.88rem;}
+.wa-btn{white-space:nowrap; flex-shrink:0;}
+
+/* ---------- barre CTA flottante mobile ---------- */
+.mobile-cta-bar{
+  position:fixed; left:0; right:0; bottom:0; z-index:60; padding:12px var(--s5);
+  padding-bottom:max(12px, env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line); box-shadow:0 -8px 24px -12px rgba(17,17,19,.15);
+  transform:translateY(120%); transition:transform .3s var(--ease);
+}
+.mobile-cta-bar.show{transform:translateY(0);}
+.mobile-cta-bar .btn{width:100%;}
+@media (min-width:820px){.mobile-cta-bar{display:none;}}
+
+/* ---------- bouton remonter en haut ---------- */
+.back-to-top{
+  position:fixed; right:var(--s5); bottom:84px; z-index:55; width:42px; height:42px; border-radius:50%;
+  background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-md); color:var(--ink);
+  display:flex; align-items:center; justify-content:center; opacity:0; transform:translateY(10px); pointer-events:none;
+  transition:opacity .25s var(--ease), transform .25s var(--ease);
+}
+.back-to-top.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+.back-to-top svg{width:18px; height:18px;}
+@media (min-width:820px){.back-to-top{bottom:var(--s5);}}
+
+/* petite bande de réassurance sous "Pourquoi Couple+" */
+.trust-strip{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:var(--s7); padding-top:var(--s7); border-top:1px solid var(--line);}
+.trust-strip-item{display:flex; align-items:center; gap:8px; background:var(--blush); border-radius:var(--r-full); padding:9px 16px 9px 12px;}
+.trust-strip-item .icn{width:20px; height:20px; display:flex; align-items:center; justify-content:center; color:var(--red); flex-shrink:0;}
+.trust-strip-item .icn svg{width:15px; height:15px;}
+.trust-strip-item span{font-size:.78rem; font-weight:600; color:var(--ink);}
+
+/* ---------- comment ça marche : numéroté, visuellement distinct du why-grid ---------- */
+.steps-grid{display:grid; grid-template-columns:1fr; gap:var(--s6);}
+@media (min-width:760px){.steps-grid{grid-template-columns:repeat(3,1fr); gap:var(--s5);}}
+.step-item{text-align:center; padding:var(--s2);}
+.step-item .num{width:44px; height:44px; border-radius:50%; background:var(--red); color:#fff; font-family:var(--font-display); font-weight:600;
+  display:flex; align-items:center; justify-content:center; margin:0 auto var(--s4); font-size:1.05rem;}
+.step-item h3{font-size:1rem; margin-bottom:var(--s2);}
+.step-item p{color:var(--ink-soft); font-size:.86rem;}
+
+/* =====================================================================
+   3. SECTIONS GÉNÉRIQUES
+   ===================================================================== */
+.section{padding:var(--s8) 0; position:relative;}
+.section.alt{background:var(--warm-wash);}
+.section-head{text-align:center; max-width:560px; margin:0 auto var(--s7);}
+.section-head h2{font-size:clamp(1.5rem,5vw,2.1rem); margin-top:var(--s2); line-height:1.2;}
+.section-head p{color:var(--ink-soft); font-size:.98rem; margin-top:var(--s3);}
+
+/* ---- pourquoi couple+ ---- */
+.why-grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--s6);}
+@media (min-width:640px){.why-grid{grid-template-columns:repeat(5,1fr); gap:var(--s5);}}
+.why-item{text-align:center;}
+.why-item .icn{width:40px; height:40px; border-radius:50%; background:var(--blush); display:flex; align-items:center; justify-content:center; margin:0 auto var(--s3); color:var(--red);}
+.why-item .icn svg{width:18px; height:18px;}
+.why-item h3{font-size:.95rem; margin-bottom:var(--s2); font-weight:700;}
+.why-item p{color:var(--ink-soft); font-size:.82rem;}
+
+/* ---- tabs ---- */
+.tabs{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin:0 calc(var(--s5) * -1) var(--s6); padding-left:var(--s5); padding-right:var(--s5); scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0; background:#fff; border:1px solid var(--line); border-radius:var(--r-full); padding:9px 18px; font-size:.84rem; font-weight:600; color:var(--ink-soft); transition:all .16s var(--ease);}
+.tab.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+
+/* ---- CARTES PRODUIT : visuel carré 1:1 dominant ---- */
+.grid{display:grid; grid-template-columns:1fr; gap:var(--s6);}
+@media (min-width:560px){.grid{grid-template-columns:repeat(2,1fr);}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(3,1fr); gap:var(--s5);}}
+
+.card{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; box-shadow:var(--shadow-sm);
+  transition:transform .28s var(--ease), box-shadow .28s var(--ease); display:flex; flex-direction:column;}
+.card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg);}
+
+.cover{position:relative; aspect-ratio:2/3; width:100%; overflow:hidden; background:var(--off);}
+.cover .art{position:absolute; inset:0; transition:transform .5s var(--ease);}
+.cover .art-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease);}
+.card:hover .cover .art, .card:hover .cover .art-img{transform:scale(1.045);}
+.cover .coltag{position:absolute; top:var(--s4); left:var(--s4); background:rgba(255,255,255,.92); backdrop-filter:blur(4px); border-radius:var(--r-full); padding:5px 12px; font-size:.66rem; font-weight:700; color:var(--ink-soft); z-index:2;}
+.cover-actions{position:absolute; top:var(--s4); right:var(--s4); z-index:2; display:flex; flex-direction:column; gap:8px;}
+.icon-btn{width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.92); backdrop-filter:blur(4px); border:none; display:flex; align-items:center; justify-content:center; transition:transform .18s var(--ease), background .18s var(--ease);}
+.icon-btn:active{transform:scale(1.25);}
+.icon-btn svg{width:16px; height:16px; color:var(--red);}
+.icon-btn.like.active{background:var(--red);}
+.icon-btn.like.active svg{color:#fff;}
+
+/* mockup abstrait — repli tant qu'aucune vraie image n'est fournie sur le produit */
+.mockup{position:absolute; width:64%; aspect-ratio:3/4; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-7deg);
+  background:#fff; border-radius:14px; box-shadow:0 18px 30px -12px rgba(17,17,19,.28); padding:14px; display:flex; flex-direction:column; gap:8px;}
+.mockup .dot{width:26px; height:26px; border-radius:50%; margin-bottom:2px;}
+.mockup .ln{height:6px; border-radius:4px; background:#ECECEE;}
+.mockup .ln.w60{width:60%;} .mockup .ln.w80{width:80%;} .mockup .ln.w40{width:40%;}
+
+.card .body{padding:var(--s5); display:flex; flex-direction:column; flex:1; gap:var(--s2);}
+.card h3{font-size:1rem; line-height:1.35;}
+.card p.hook{color:var(--ink-soft); font-size:.86rem; flex:1;}
+.price-row{display:flex; align-items:center; justify-content:space-between; margin-top:var(--s3); gap:var(--s3);}
+.price .strike{font-size:.72rem; color:var(--ink-faint); text-decoration:line-through; display:block;}
+.price .now{font-weight:800; color:var(--ink); font-size:1.08rem;}
+.reassure-note{display:flex; align-items:center; gap:5px; font-size:.72rem; color:var(--ink-faint); margin-top:var(--s2);}
+.reassure-note svg{width:12px; height:12px; flex-shrink:0;}
+
+/* ---- collections ---- */
+.coll-grid{display:grid; grid-template-columns:1fr; gap:var(--s4);}
+@media (min-width:640px){.coll-grid{grid-template-columns:repeat(2,1fr);}}
+@media (min-width:960px){.coll-grid{grid-template-columns:repeat(3,1fr);}}
+.coll-card{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s6) var(--s5); text-align:left;
+  box-shadow:var(--shadow-sm); transition:transform .2s var(--ease), box-shadow .2s var(--ease); width:100%;}
+.coll-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md);}
+.coll-card .icn{width:38px; height:38px; border-radius:50%; background:var(--blush); display:flex; align-items:center; justify-content:center; margin-bottom:var(--s4); color:var(--red);}
+.coll-card .icn svg{width:17px; height:17px;}
+.coll-card h3{font-size:1rem; margin-bottom:var(--s2);}
+.coll-card p{color:var(--ink-soft); font-size:.85rem;}
+
+/* ---- situation ---- */
+.sit-grid{display:grid; grid-template-columns:1fr; gap:var(--s3);}
+@media (min-width:700px){.sit-grid{grid-template-columns:repeat(2,1fr);}}
+.sit-card{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s5); display:flex;
+  align-items:center; justify-content:space-between; gap:var(--s4); box-shadow:var(--shadow-sm); width:100%;
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease); text-align:left;}
+.sit-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+.sit-card span.txt{font-weight:600; font-size:.94rem;}
+.sit-card svg{width:18px; height:18px; color:var(--red); flex-shrink:0; transition:transform .2s var(--ease);}
+.sit-card:hover svg{transform:translateX(3px);}
+
+/* ---- avis ---- */
+.review-grid{display:grid; grid-template-columns:1fr; gap:var(--s5);}
+@media (min-width:640px){.review-grid{grid-template-columns:repeat(2,1fr);}}
+@media (min-width:960px){.review-grid{grid-template-columns:repeat(3,1fr);}}
+.review-card{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s6) var(--s5); box-shadow:var(--shadow-sm);
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease);}
+.review-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md);}
+.review-stars{color:var(--red); font-size:.95rem; margin-bottom:var(--s4); letter-spacing:2px;}
+.review-card p.quote{font-size:.9rem; color:var(--ink); margin-bottom:var(--s5); line-height:1.6;}
+.review-who{display:flex; align-items:center; gap:12px;}
+.review-avatar{width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9rem; color:#fff; flex-shrink:0;}
+.review-name{font-weight:700; font-size:.88rem;}
+.review-meta{color:var(--ink-faint); font-size:.78rem;}
+
+/* ---- faq ---- */
+.faq-list{max-width:680px; margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:600; font-size:.95rem; gap:var(--s4); padding:var(--s5) var(--s1);}
+.faq-q svg{color:var(--red); transition:transform .25s var(--ease); flex-shrink:0; width:16px; height:16px;}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .3s var(--ease);}
+.faq-item.open .faq-a{max-height:220px;}
+.faq-a p{color:var(--ink-soft); font-size:.88rem; padding:0 var(--s1) var(--s5);}
+
+/* ---- cta final ---- */
+.final-cta{text-align:center; padding:var(--s9) var(--s5); background:var(--warm-radial), var(--white); position:relative; overflow:hidden;}
+.final-cta h2{font-size:clamp(1.6rem,5.5vw,2.2rem); max-width:560px; margin:0 auto var(--s3);}
+.final-cta p{color:var(--ink-soft); max-width:420px; margin:0 auto var(--s6);}
+
+/* =====================================================================
+   4. FOOTER
+   ===================================================================== */
+footer{background:var(--ink); color:#A9A7AE; padding:var(--s7) var(--s5) var(--s5);}
+footer .wrap{display:grid; grid-template-columns:1fr; gap:var(--s6);}
+@media (min-width:640px){footer .wrap{grid-template-columns:1.4fr 1fr 1fr 1fr;}}
+footer h4{color:#fff; font-size:.95rem; margin-bottom:var(--s3); font-weight:700;}
+footer a{color:#A9A7AE; text-decoration:none; font-size:.84rem; display:block; margin-bottom:var(--s2); transition:color .16s var(--ease);}
+footer a:hover{color:#fff;}
+footer .bottom{text-align:center; font-size:.74rem; color:#6E6C74; margin-top:var(--s6); border-top:1px solid rgba(255,255,255,.08); padding-top:var(--s4);}
+.foot-logo{display:flex; align-items:center; gap:8px; color:#fff; font-weight:800; font-size:1.1rem; margin-bottom:var(--s3);}
+.foot-logo .dot{width:8px; height:8px; border-radius:50%; background:var(--red);}
+</style>
+</head>
+<body>
+
+<div class="hearts-field" id="heartsField" aria-hidden="true"></div>
+
+<!-- ============= BARRE D'ANNONCE ============= -->
+<div class="announce">
+  <span class="icn-heart-sm">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+  </span>
+  Téléchargement immédiat&nbsp;&nbsp;•&nbsp;&nbsp;Accès à vie&nbsp;&nbsp;•&nbsp;&nbsp;Paiement sécurisé
+</div>
+
+<header id="siteHeader">
+  <nav class="nav">
+    <div class="logo">
+      <svg class="logo-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+      Couple+
+    </div>
+    <ul class="nav-links">
+      <li><button onclick="scrollToId('produits')">Produits</button></li>
+      <li><button onclick="scrollToId('collections')">Collections</button></li>
+      <li><button onclick="scrollToId('avis')">Avis</button></li>
+      <li><button onclick="scrollToId('faq')">FAQ</button></li>
+    </ul>
+    <button class="btn btn-black btn-sm" onclick="scrollToId('produits')">Découvrir</button>
+  </nav>
+</header>
+
+<!-- ============= HERO ============= -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="eyebrow reveal">Couple+ · Boutique digitale pour couples</div>
+    <h1 class="reveal">Chaque relation mérite un peu plus.</h1>
+    <p class="sub reveal">Nous ne vendons pas des documents à lire. Nous créons des moments, des conversations et des souvenirs — à vivre à deux, dès aujourd'hui.</p>
+    <div class="hero-tags reveal">
+      <span>Moments</span><span>Conversations</span><span>Souvenirs</span>
+    </div>
+    <div class="hero-ctas reveal">
+      <button class="btn btn-black" onclick="scrollToId('produits')">Découvrir les produits</button>
+      <button class="btn btn-ghost" onclick="scrollToId('collections')">Voir les collections</button>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="circle circle-a"></div>
+      <div class="circle circle-b"></div>
+      <div class="plus-deco plus-1">+</div>
+      <div class="plus-deco plus-2">+</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CAPTURE WHATSAPP (gratuit, sans API) ============= -->
+<section class="wa-capture reveal">
+  <div class="wrap wa-capture-inner">
+    <div class="wa-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+    </div>
+    <div class="wa-text">
+      <h3>Recevez 5 questions gratuites par WhatsApp</h3>
+      <p>Aucune carte bancaire, aucun compte à créer. Un simple message, pour tester avant d'acheter.</p>
+    </div>
+    <!-- [À REMPLACER] +229XXXXXXXX par votre vrai numéro WhatsApp (sans le +, sans espaces) -->
+    <a class="btn btn-black wa-btn" href="https://wa.me/229XXXXXXXX?text=Bonjour%20!%20Je%20veux%20recevoir%20mes%205%20questions%20gratuites%20%F0%9F%98%8A"
+       target="_blank" rel="noopener" onclick="trackEvent('whatsapp_capture_click')">
+      Je les reçois gratuitement
+    </a>
+  </div>
+</section>
+
+<!-- ============= POURQUOI COUPLE+ ============= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pourquoi Couple+</div>
+      <h2>Nous ne créons pas des documents. Nous créons des moments.</h2>
+      <p>Chaque produit Couple+ est pensé pour être vécu à deux, pas simplement lu.</p>
+    </div>
+    <div class="why-grid" id="whyGrid"></div>
+    <div class="trust-strip reveal" id="trustStrip"></div>
+  </div>
+</section>
+
+<!-- ============= COMMENT ÇA MARCHE ============= -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Simple, humain, immédiat</div>
+      <h2>Trois étapes avant de vivre le moment</h2>
+    </div>
+    <div class="steps-grid" id="stepsGrid"></div>
+  </div>
+</section>
+
+<div class="divider"><svg class="icn-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></div>
+
+<!-- ============= SITUATION ============= -->
+<section class="section alt" id="situation">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pourquoi êtes-vous ici aujourd'hui ?</div>
+      <h2>Dites-nous où vous en êtes</h2>
+      <p>Célibataire ou en couple, chaque situation mène directement au produit qui lui correspond.</p>
+    </div>
+    <div class="sit-grid" id="sitGrid"></div>
+  </div>
+</section>
+
+<!-- ============= PRODUITS ============= -->
+<section class="section" id="produits">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Meilleures ventes</div>
+      <h2>Ce que les couples choisissent en premier</h2>
+      <p>Trois expériences pour commencer, quelle que soit votre situation.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ============= COLLECTIONS ============= -->
+<section class="section alt" id="collections">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Collections</div>
+      <h2>Un univers pour chaque étape de votre histoire</h2>
+    </div>
+    <div class="coll-grid" id="collGrid"></div>
+  </div>
+</section>
+
+<div class="divider"><svg class="icn-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></div>
+
+<!-- ============= AVIS ============= -->
+<section class="section" id="avis">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Avis clients</div>
+      <h2>Ce que ça change vraiment</h2>
+      <p>Les retours de couples qui ont déjà vécu l'expérience Couple+.</p>
+    </div>
+    <div class="review-grid" id="reviewGrid"></div>
+  </div>
+</section>
+
+<!-- ============= FAQ ============= -->
+<section class="section alt" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Questions fréquentes</div>
+      <h2>Tout ce qu'il faut savoir avant de commencer</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============= CTA FINAL ============= -->
+<section class="final-cta">
+  <div class="eyebrow reveal">Couple+</div>
+  <h2 class="reveal">Votre prochain moment à deux commence par un clic.</h2>
+  <p class="reveal">Choisissez l'expérience qui correspond à votre histoire, aujourd'hui.</p>
+  <button class="btn btn-black reveal" onclick="scrollToId('produits')">Découvrir les produits</button>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="foot-logo"><span class="dot"></span>Couple+</div>
+      <p style="font-size:.84rem; max-width:220px;">Des expériences pensées pour créer des moments qui comptent, à deux.</p>
+    </div>
+    <div>
+      <h4>Boutique</h4>
+      <a href="#produits" onclick="scrollToId('produits')">Produits</a>
+      <a href="#collections" onclick="scrollToId('collections')">Collections</a>
+      <a href="#avis" onclick="scrollToId('avis')">Avis</a>
+      <a href="#faq" onclick="scrollToId('faq')">FAQ</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <!-- [À REMPLACER] numéro WhatsApp réel -->
+      <a href="https://wa.me/22900000000" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="#">Mentions légales</a>
+      <a href="#">Conditions générales</a>
+      <a href="#">Confidentialité</a>
+    </div>
+  </div>
+  <div class="bottom">© <span id="copyYear">2026</span> Couple+ — Tous droits réservés</div>
+</footer>
+
+<div class="mobile-cta-bar" id="mobileCtaBar">
+  <button class="btn btn-black" onclick="trackEvent('mobile_cta_click'); scrollToId('produits');">Voir les produits</button>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Remonter en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* =================================================================
+   ICÔNES — petit set SVG maison (traits fins, style Apple/Linear)
+   ================================================================= */
+function icon(name){
+  // Set d'icônes Heroicons (style outline, trait 1.5, viewBox 24x24) — cohérence stricte de style.
+  const s = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+  const icons = {
+    lock:`<svg ${s}><path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>`,
+    bolt:`<svg ${s}><path d="M3.75 13.5 10.5 3v7.5h9L11.25 21v-7.5h-7.5Z"/></svg>`,
+    heart:`<svg ${s}><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>`,
+    heartFill:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>',
+    plus:`<svg ${s} stroke-width="2"><path d="M12 4.5v15m7.5-7.5h-15"/></svg>`,
+    arrow:`<svg ${s} stroke-width="2"><path d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3"/></svg>`,
+    chat:`<svg ${s}><path d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>`,
+    memory:`<svg ${s}><path d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 19.5h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z"/></svg>`,
+    spark:`<svg ${s}><path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/></svg>`,
+    game:`<svg ${s}><path d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.334.148-2.678.246-4.02.294a.532.532 0 0 1-.567-.65Z"/></svg>`,
+    map:`<svg ${s}><path d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.752a1.125 1.125 0 0 0-1.006 0L3.622 6.19C3.24 6.38 3 6.77 3 7.195v10.483c0 .836.88 1.381 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z"/></svg>`,
+    letter:`<svg ${s}><path d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>`,
+    calendar:`<svg ${s}><path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>`,
+    book:`<svg ${s}><path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>`,
+    globe:`<svg ${s}><path d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A8.959 8.959 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>`,
+    fire:`<svg ${s}><path d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.048 8.287 8.287 0 0 0 9 9.6a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/><path d="M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z"/></svg>`,
+    link:`<svg ${s}><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>`,
+    check:`<svg ${s} stroke-width="2"><path d="m4.5 12.75 6 6 9-13.5"/></svg>`
+  };
+  return icons[name] || "";
+}
+
+/* =================================================================
+   ◆ DONNÉES ADMINISTRABLES ◆
+   Tout ce bloc (PRODUCTS, COLLECTIONS, SITUATIONS, WHY, REVIEWS,
+   FAQS) est volontairement isolé du reste du code : c'est exactement
+   ce qu'un futur dashboard d'administration devra pouvoir lire et
+   réécrire (ajout/suppression/modification/réordonnancement), sans
+   toucher au HTML, au CSS ni aux fonctions de rendu ci-dessous.
+   Chaque produit a un "order" explicite pour préparer le futur
+   réordonnancement par glisser-déposer.
+   "link" = lien de paiement (Maketou) propre à ce produit.
+   ================================================================= */
+const PRODUCTS = [
+  { id:"action-verite", order:1, name:"200 Questions Action Vérité pour Couples", collection:"jeux", collectionLabel:"Jeux de Couple",
+    hook:"La conversation que le silence du dîner attendait.",
+    price:1999, oldPrice:2500, popular:true, iconName:"game", bg:["#FDE2E7","#F7B8C4"], dot:"#E1364E", image:"avc.png",
+    link:"https://maketou.com/REMPLACER-LIEN-ACTION-VERITE" },
+
+  { id:"27-secrets", order:2, name:"27 Secrets des Couples Heureux", collection:"defis", collectionLabel:"Défis Romantiques",
+    hook:"Ce que les couples qui durent font différemment.",
+    price:1999, oldPrice:3500, popular:true, iconName:"spark", bg:["#FCECD9","#F6CE9E"], dot:"#D9A441", image:"",
+    link:"https://maketou.com/REMPLACER-LIEN-27-SECRETS" },
+
+  { id:"30-rdv", order:3, name:"30 Idées de Rendez-vous Originaux", collection:"rendezvous", collectionLabel:"Rendez-vous",
+    hook:"Ne plus jamais dire « on fait quoi ce soir ? »",
+    price:1499, oldPrice:2000, popular:true, iconName:"map", bg:["#E4F1EE","#A9D8CD"], dot:"#1E7A6E", image:"",
+    link:"https://maketou.com/REMPLACER-LIEN-30-RDV" },
+
+  { id:"distance", order:4, name:"Le Guide de la Relation à Distance", collection:"distance", collectionLabel:"Relation à Distance",
+    hook:"Rester proches, même à des kilomètres l'un de l'autre.",
+    price:1499, oldPrice:2500, popular:false, iconName:"globe", bg:["#E7EEFB","#B7CBF2"], dot:"#3457A6", image:"rd.png",
+    link:"https://maketou.com/REMPLACER-LIEN-DISTANCE" },
+
+  { id:"messages", order:5, name:"100 Messages d'Amour à Envoyer", collection:"messages", collectionLabel:"Messages d'Amour",
+    hook:"Dire ce qu'on ressent, sans chercher ses mots.",
+    price:1499, oldPrice:2000, popular:false, iconName:"letter", bg:["#FDEAF0","#F5B9CE"], dot:"#C22540", image:"",
+    link:"https://maketou.com/REMPLACER-LIEN-MESSAGES" },
+
+  { id:"journal-90", order:6, name:"Le Journal du Couple — 90 Jours", collection:"journaux", collectionLabel:"Journaux",
+    hook:"90 jours à écrire votre histoire, ensemble.",
+    price:3999, oldPrice:6000, popular:false, iconName:"book", bg:["#F1ECFB","#CDBBEF"], dot:"#6A3FA0", image:"",
+    link:"https://maketou.com/REMPLACER-LIEN-JOURNAL-90" },
+
+  { id:"seduire", order:7, name:"Comment Draguer Sans Se Planter", collection:"seduction", collectionLabel:"Séduction",
+    hook:"Aborder, relancer, plaire — sans jouer un rôle qui ne vous ressemble pas.",
+    price:1999, oldPrice:3000, popular:false, iconName:"fire", bg:["#FDE3E3","#F5AFAF"], dot:"#E1364E", image:"cd.png",
+    link:"https://maketou.com/REMPLACER-LIEN-SEDUIRE" }
+].sort((a,b)=>a.order-b.order);
+
+const COLLECTIONS = [
+  { id:"seduction", label:"Séduction", desc:"Pour les célibataires : aborder, plaire, attirer.", icon:"fire" },
+  { id:"jeux", label:"Jeux de Couple", desc:"Pour rire, se redécouvrir et jouer ensemble.", icon:"game" },
+  { id:"distance", label:"Relation à Distance", desc:"Rester proches malgré les kilomètres.", icon:"globe" },
+  { id:"messages", label:"Messages d'Amour", desc:"Dire ce qu'on ressent, au bon moment.", icon:"letter" },
+  { id:"defis", label:"Défis Romantiques", desc:"De petites actions, de grands effets.", icon:"spark" },
+  { id:"rendezvous", label:"Rendez-vous", desc:"Des idées prêtes à improviser ce soir.", icon:"map" },
+  { id:"journaux", label:"Journaux", desc:"Écrire votre histoire, semaine après semaine.", icon:"book" }
+];
+
+const SITUATIONS = [
+  { text:"Je suis célibataire", target:"seduire" },
+  { text:"Je suis en couple", target:"action-verite" },
+  { text:"Nous sommes en relation à distance", target:"distance" },
+  { text:"Nous voulons mieux communiquer", target:"27-secrets" },
+  { text:"Nous voulons passer une soirée inoubliable", target:"30-rdv" },
+  { text:"Je cherche un cadeau romantique", target:"journal-90" }
+];
+
+const WHY = [
+  { icon:"spark", title:"Moments", text:"Un instant qui sort du quotidien." },
+  { icon:"chat", title:"Conversations", text:"Ce qu'on n'ose jamais commencer soi-même." },
+  { icon:"memory", title:"Souvenirs", text:"Ce qu'on se raconte encore des années après." },
+  { icon:"map", title:"Expériences", text:"À vivre à deux, pas juste à consulter seul." },
+  { icon:"heart", title:"Complicité", text:"Le vrai résultat recherché, au fond." }
+];
+
+const STEPS = [
+  { title:"Choisissez votre expérience", text:"Selon votre situation : célibataire, en couple, ou une envie d'offrir un geste qui marque." },
+  { title:"Payez en toute confiance", text:"Mobile Money — MTN, Moov ou Orange — via une page de paiement sécurisée." },
+  { title:"Vivez-le, le soir même", text:"Réception immédiate par WhatsApp ou email. Aucun compte à créer." }
+];
+
+/* -----------------------------------------------------------------
+   AVIS — exactement 6, structurés pour être modifiés facilement
+   (et, plus tard, gérés depuis un dashboard d'administration sans
+   toucher au code). Chaque avis a un id stable pour l'édition.
+   ----------------------------------------------------------------- */
+const REVIEWS = [
+  { id:"rev-1", name:"Aïcha", initials:"A", color:"#E1364E", stars:5,
+    quote:"On a rejoué trois fois dans le même mois. On s'est dit des choses qu'on n'avait jamais osé se dire avant.", meta:"200 Questions Action Vérité" },
+  { id:"rev-2", name:"Nadège", initials:"N", color:"#D9A441", stars:5,
+    quote:"Le journal du couple est devenu notre rituel du dimanche soir. Ça change la qualité de nos discussions.", meta:"Journal — 90 Jours" },
+  { id:"rev-3", name:"Yves", initials:"Y", color:"#1E7A6E", stars:5,
+    quote:"On ne savait plus quoi faire un vendredi soir. Ce guide a réglé le problème direct.", meta:"30 Idées de Rendez-vous" },
+  { id:"rev-4", name:"Fabrice", initials:"F", color:"#3457A6", stars:4,
+    quote:"Simple, direct, sans blabla inutile. Exactement ce qu'il nous fallait pour la distance.", meta:"Relation à Distance" },
+  { id:"rev-5", name:"Emmanuella", initials:"E", color:"#C22540", stars:5,
+    quote:"J'ai envoyé un des messages tel quel. Il m'a répondu en trois secondes.", meta:"Messages d'Amour" },
+  { id:"rev-6", name:"Judicaël", initials:"J", color:"#6A3FA0", stars:5,
+    quote:"Ce qu'on a préféré, c'est qu'on applique un secret par semaine. Pas besoin de tout changer d'un coup.", meta:"27 Secrets des Couples Heureux" }
+];
+
+const FAQS = [
+  { q:"Comment vais-je recevoir mon produit ?", a:"Immédiatement après le paiement, par WhatsApp ou par email selon ce que vous indiquez au moment de l'achat." },
+  { q:"Est-ce instantané ?", a:"Oui. Dès que le paiement est confirmé, la livraison se fait en quelques minutes, jour et nuit." },
+  { q:"Puis-je l'utiliser sur téléphone ?", a:"Oui, tous nos produits sont conçus pour être lus et utilisés directement depuis un smartphone, sans application à installer." },
+  { q:"Est-ce adapté aux couples à distance ?", a:"Plusieurs de nos produits sont pensés spécifiquement pour ça, notamment notre collection Relation à Distance." },
+  { q:"Comment fonctionne le paiement ?", a:"En cliquant sur Acheter, vous êtes redirigé vers une page de paiement sécurisée dédiée à ce produit. Vous choisissez votre opérateur Mobile Money et confirmez." }
+];
+
+let activeCategory = "populaires";
+function fmt(n){ return n.toLocaleString("fr-FR") + " FCFA"; }
+function scrollToId(id){ document.getElementById(id)?.scrollIntoView({behavior:"smooth"}); }
+
+/* ---------- rendu carte produit : visuel carré dominant ---------- */
+function cardHTML(p){
+  const isFav = getFavorites().includes(p.id);
+  const visual = p.image
+    ? `<img class="art-img" src="${p.image}" alt="Couverture — ${p.name}" loading="lazy">`
+    : `<div class="art" style="background:linear-gradient(150deg, ${p.bg[0]}, ${p.bg[1]});">
+        <div class="mockup" style="transform:translate(-50%,-50%) rotate(-7deg);">
+          <div class="dot" style="background:${p.dot};"></div>
+          <div class="ln w80" style="background:${p.dot}22;"></div>
+          <div class="ln w60"></div>
+          <div class="ln w40"></div>
+          <div style="margin-top:auto; color:${p.dot}; display:flex;">${icon(p.iconName)}</div>
+        </div>
+      </div>`;
+  return `
+  <div class="card reveal">
+    <div class="cover">
+      ${visual}
+      <span class="coltag">${p.collectionLabel}</span>
+      <div class="cover-actions">
+        <button class="icon-btn share" aria-label="Copier le lien de ce produit" onclick="shareProduct(event,'${p.id}')">${icon("link")}</button>
+        <button class="icon-btn like${isFav?" active":""}" data-id="${p.id}" aria-label="${isFav?"Retirer des favoris":"Ajouter aux favoris"}" onclick="likeToggle(event,'${p.id}')">${icon(isFav?"heartFill":"heart")}</button>
+      </div>
+    </div>
+    <div class="body">
+      <h3>${p.name}</h3>
+      <p class="hook">${p.hook}</p>
+      <div class="price-row">
+        <div class="price"><span class="strike">${fmt(p.oldPrice)}</span><span class="now">${fmt(p.price)}</span></div>
+        <a class="btn btn-black btn-sm" href="${p.link}" target="_blank" rel="noopener" onclick="trackEvent('buy_click', {product_id:'${p.id}', product_name:'${p.name.replace(/'/g,"")}', section:activeCategory})">Acheter</a>
+      </div>
+      <p class="reassure-note">${icon("lock")} Paiement sécurisé via Maketou, nouvel onglet</p>
+    </div>
+  </div>`;
+}
+
+function renderGrid(){
+  const grid = document.getElementById("productGrid");
+  let list;
+  if(activeCategory==="favoris"){ list = PRODUCTS.filter(p=>getFavorites().includes(p.id)); }
+  else if(activeCategory==="populaires"){ list = PRODUCTS.filter(p=>p.popular); }
+  else{ list = PRODUCTS.filter(p=>p.collection===activeCategory); }
+  grid.innerHTML = list.length ? list.map(cardHTML).join("") :
+    `<p style="grid-column:1/-1; text-align:center; color:var(--ink-soft); padding:var(--s6) 0;">Aucun favori pour le moment — cliquez sur le cœur d'un produit pour le retrouver ici.</p>`;
+  observeReveals();
+}
+
+function renderTabs(){
+  const cats = [{id:"populaires", label:"Populaires"}, ...COLLECTIONS.map(c=>({id:c.id, label:c.label})), {id:"favoris", label:"♡ Favoris"}];
+  document.getElementById("tabs").innerHTML = cats.map(c=>
+    `<button class="tab${c.id===activeCategory?" active":""}" data-cat="${c.id}" onclick="setCategory('${c.id}')">${c.label}</button>`
+  ).join("");
+}
+
+function setCategory(cat){
+  activeCategory = cat;
+  renderTabs();
+  renderGrid();
+  document.getElementById("produits").scrollIntoView({behavior:"smooth"});
+}
+
+function renderCollections(){
+  document.getElementById("collGrid").innerHTML = COLLECTIONS.map(c=>`
+    <button class="coll-card reveal" onclick="setCategory('${c.id}')">
+      <div class="icn">${icon(c.icon)}</div>
+      <h3>${c.label}</h3>
+      <p>${c.desc}</p>
+    </button>`).join("");
+  observeReveals();
+}
+
+function renderSituations(){
+  document.getElementById("sitGrid").innerHTML = SITUATIONS.map(s=>`
+    <button class="sit-card reveal" onclick="goToProduct('${s.target}')">
+      <span class="txt">${s.text}</span>${icon("arrow")}
+    </button>`).join("");
+  observeReveals();
+}
+function goToProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(p) setCategory(p.collection);
+}
+
+function renderWhy(){
+  document.getElementById("whyGrid").innerHTML = WHY.map(w=>`
+    <div class="why-item reveal">
+      <div class="icn">${icon(w.icon)}</div>
+      <h3>${w.title}</h3>
+      <p>${w.text}</p>
+    </div>`).join("");
+  observeReveals();
+}
+
+function renderSteps(){
+  document.getElementById("stepsGrid").innerHTML = STEPS.map((s,i)=>`
+    <div class="step-item reveal">
+      <div class="num">${i+1}</div>
+      <h3>${s.title}</h3>
+      <p>${s.text}</p>
+    </div>`).join("");
+  observeReveals();
+}
+
+function renderReviews(){
+  document.getElementById("reviewGrid").innerHTML = REVIEWS.map(r=>`
+    <div class="review-card reveal">
+      <div class="review-stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</div>
+      <p class="quote">"${r.quote}"</p>
+      <div class="review-who">
+        <div class="review-avatar" style="background:${r.color};">${r.initials}</div>
+        <div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-meta">${r.meta}</div>
+        </div>
+      </div>
+    </div>`).join("");
+  observeReveals();
+}
+
+function renderFaq(){
+  document.getElementById("faqList").innerHTML = FAQS.map((f,i)=>`
+    <div class="faq-item reveal" id="faq-${i}">
+      <div class="faq-q" onclick="toggleFaq(${i})"><span>${f.q}</span>${icon("plus")}</div>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>`).join("");
+  observeReveals();
+}
+function toggleFaq(i){ document.getElementById("faq-"+i).classList.toggle("open"); }
+
+/* ---------- favoris — persistés localement, sur cet appareil ---------- */
+function getFavorites(){
+  try{ return JSON.parse(localStorage.getItem("cp_favorites") || "[]"); }
+  catch(e){ return []; }
+}
+function saveFavorites(list){
+  try{ localStorage.setItem("cp_favorites", JSON.stringify(list)); }catch(e){ /* stockage indisponible : tant pis, pas bloquant */ }
+}
+function likeToggle(e, id){
+  e.preventDefault(); e.stopPropagation();
+  const btn = e.currentTarget;
+  let favs = getFavorites();
+  const isFav = favs.includes(id);
+  favs = isFav ? favs.filter(x=>x!==id) : [...favs, id];
+  saveFavorites(favs);
+  btn.classList.toggle("active", !isFav);
+  btn.innerHTML = icon(isFav ? "heart" : "heartFill");
+  btn.setAttribute("aria-label", isFav ? "Ajouter aux favoris" : "Retirer des favoris");
+  btn.style.transform = "scale(1.3)";
+  setTimeout(()=>{ btn.style.transform = "scale(1)"; }, 180);
+  trackEvent("favorite_toggle", { product_id:id, state: isFav ? "removed" : "added" });
+  if(activeCategory === "favoris") renderGrid(); // rafraîchit la vue si on est déjà dans l'onglet Favoris
+}
+
+/* ---------- partage — copie le lien direct du produit dans le presse-papiers ---------- */
+function shareProduct(e, id){
+  e.preventDefault(); e.stopPropagation();
+  const btn = e.currentTarget;
+  const url = `${location.origin}${location.pathname}#produit-${id}`;
+  const done = () => {
+    const original = btn.innerHTML;
+    btn.innerHTML = icon("check");
+    trackEvent("share_click", { product_id:id });
+    setTimeout(()=>{ btn.innerHTML = original; }, 1500);
+  };
+  if(navigator.clipboard){ navigator.clipboard.writeText(url).then(done).catch(()=>prompt("Copiez ce lien :", url)); }
+  else { prompt("Copiez ce lien :", url); done(); }
+}
+
+/* ---------- reveal au scroll (IntersectionObserver, léger stagger) ---------- */
+let revealIO;
+function observeReveals(){
+  if(!revealIO){
+    revealIO = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add("show"); revealIO.unobserve(e.target); }
+      });
+    }, { threshold:.12, rootMargin:"0px 0px -40px 0px" });
+  }
+  document.querySelectorAll(".reveal:not(.show)").forEach((el,i)=>{
+    if(!el.dataset.observed){
+      el.dataset.observed = "1";
+      el.style.transitionDelay = Math.min(i%6 * 60, 300) + "ms";
+      revealIO.observe(el);
+    }
+  });
+}
+
+/* ---------- cœurs flottants en fond de page — très discrets ---------- */
+function spawnFloatingHearts(){
+  const field = document.getElementById("heartsField");
+  const count = window.innerWidth < 640 ? 7 : 13; // un peu plus nombreux qu'avant, toujours léger pour la perf
+  const heartPath = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>';
+  for(let i=0;i<count;i++){
+    const h = document.createElement("span");
+    h.className = "floating-heart";
+    const size = 16 + Math.random()*16; // cœurs plus grands et plus visibles qu'avant
+    h.style.width = size+"px"; h.style.height = size+"px";
+    h.style.left = (Math.random()*100)+"%";
+    h.style.setProperty("--drift", (Math.random()*40-20)+"px");
+    h.style.animationDuration = (16 + Math.random()*10)+"s";
+    h.style.animationDelay = (Math.random()*18)+"s";
+    h.innerHTML = heartPath;
+    field.appendChild(h);
+  }
+}
+
+/* ---------- bandeau de réassurance (4 preuves de confiance) ---------- */
+const TRUST_ITEMS = [
+  { icon:"bolt", text:"Téléchargement immédiat" },
+  { icon:"lock", text:"Paiement sécurisé" },
+  { icon:"heart", text:"Accès à vie" },
+  { icon:"globe", text:"Tous vos appareils" }
+];
+function renderTrustStrip(){
+  document.getElementById("trustStrip").innerHTML = TRUST_ITEMS.map(t=>`
+    <div class="trust-strip-item"><div class="icn">${icon(t.icon)}</div><span>${t.text}</span></div>`).join("");
+}
+
+/* ---------- header : transparent en haut, glassmorphism au scroll ---------- */
+function initHeaderScroll(){
+  const header = document.getElementById("siteHeader");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 12);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive:true });
+}
+
+/* ---------- tracking — gratuit, ne fait rien tant que GA4 n'est pas configuré ---------- */
+function trackEvent(name, params){
+  try{
+    if(typeof gtag === "function") gtag("event", name, params || {});
+  }catch(e){ /* silencieux : le site continue de fonctionner sans tracking */ }
+}
+
+/* ---------- barre CTA flottante mobile : apparaît après le Hero, disparaît près du footer ---------- */
+function initMobileCtaBar(){
+  const bar = document.getElementById("mobileCtaBar");
+  const footerEl = document.querySelector("footer");
+  function onScroll(){
+    const pastHero = window.scrollY > window.innerHeight * .6;
+    const nearFooter = footerEl.getBoundingClientRect().top < window.innerHeight;
+    bar.classList.toggle("show", pastHero && !nearFooter);
+  }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive:true });
+}
+
+function initBackToTop(){
+  const btn = document.getElementById("backToTop");
+  const onScroll = () => btn.classList.toggle("show", window.scrollY > window.innerHeight);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive:true });
+}
+
+/* ---------- init ---------- */
+document.getElementById("copyYear").textContent = new Date().getFullYear();
+renderTrustStrip();
+initHeaderScroll();
+initMobileCtaBar();
+initBackToTop();
+
+renderTabs();
+renderGrid();
+renderCollections();
+renderSituations();
+renderWhy();
+renderSteps();
+renderReviews();
+renderFaq();
+observeReveals();
+spawnFloatingHearts();
+</script>
+</body>
+</html>
